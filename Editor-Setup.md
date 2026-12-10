@@ -4,12 +4,20 @@ Install `nex-lsp` first (see [[Installing nex-lsp|Installing-nex-lsp]]).
 
 ## VS Code
 
-1. Download the `.vsix` package from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
+1. Download `nexsim-vhdl-*.vsix` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
 2. Install it:
    ```bash
    code --install-extension nexsim-vhdl-*.vsix
    ```
-3. If `nex-lsp` is not on your `PATH`, set `"nexsim.lsp.path"` in VS Code settings to the full binary path.
+3. If `nex-lsp` is not on your `PATH`, set `"nexsim.lsp.path"` in VS Code settings.
+
+## JetBrains IDEs (2026.2+)
+
+Works in IntelliJ IDEA, CLion, RustRover, PyCharm, WebStorm, Rider, and GoLand.
+
+1. Download `nexsim-vhdl-*-jetbrains.zip` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
+2. Open **Settings -> Plugins -> ⚙️ -> Install Plugin from Disk...**, select the `.zip`, and restart.
+3. If `nex-lsp` is not on your `PATH`, set the binary path under **Settings -> Tools -> Nexsim VHDL**.
 
 ## Neovim
 
@@ -26,7 +34,7 @@ vim.lsp.config("nex_lsp", {
 vim.lsp.enable("nex_lsp")
 ```
 
-> **Linux file watching:** Neovim disables recursive LSP file watching by default on Linux. To enable live reload on external `.vhd`/`nex.toml` edits, add `capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } }` to the config above.
+> **Linux file watching:** Neovim disables recursive LSP file watching by default on Linux. Add `capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } }` to enable live reload on external `.vhd`/`nex.toml` edits.
 
 ### Neovim 0.10
 
