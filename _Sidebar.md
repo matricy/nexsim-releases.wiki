@@ -1,5 +1,6 @@
-**Setup**
+**Wiki**
 - [[Home]]
+- [[nex-lsp|nex-lsp]]
 - [[Installing nex-lsp|Installing-nex-lsp]]
 - [[Editor Setup|Editor-Setup]]
 
