@@ -1,8 +1,10 @@
 # `nex-lsp`
 
-Standalone VHDL [LSP 3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) server powered by `nex-core` (stdio, multi-file workspaces via zero-config discovery or `nex.toml`).
+Standalone VHDL [LSP 3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) server from [Nexsim](https://nexsim.dev) (stdio, multi-file workspaces via zero-config discovery or `nex.toml`).
 
-- [[Installing nex-lsp|Installing-nex-lsp]] · [[Editor Setup|Editor-Setup]] · [Supported VHDL Features](https://nexsim.dev/docs/reference/supported-features/)
+**About Nexsim & Status:** Nexsim is a modern, unified EDA toolchain built for zero-friction hardware development across your editor, CLI, CI, web, and desktop, designed for both engineers and AI agents. `nex-lsp` is under active development and shares the same VHDL front end as the Nexsim simulator — coverage grows across both in lockstep, and unimplemented IEEE 1076-2008 constructs are flagged transparently as informational diagnostics.
+
+- [[Installing nex-lsp|Installing-nex-lsp]] · [[Editor Setup|Editor-Setup]] · [Supported VHDL Features](https://nexsim.dev/docs/reference/supported-features/) · [Known Limitations](https://nexsim.dev/docs/reference/limitations/)
 
 ## Features
 
