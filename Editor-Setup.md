@@ -4,12 +4,9 @@ VS Code, JetBrains, Zed, and Neovim **automatically download `nex-lsp`** on firs
 
 ## VS Code (and Cursor / Windsurf / VSCodium)
 
-1. Download `nexsim-vhdl-*.vsix` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
-2. Install it:
-   ```bash
-   code --install-extension nexsim-vhdl-*.vsix
-   ```
-3. Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
+- **VS Code:** Install [**Nexsim VHDL**](https://marketplace.visualstudio.com/items?itemName=nexsim.nexsim-vhdl) from the VS Code Marketplace (or run `code --install-extension nexsim.nexsim-vhdl`).
+- **Cursor / Windsurf / VSCodium:** Download `nexsim-vhdl-*.vsix` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest) and install via Extensions -> `...` -> **Install from VSIX...** (Open VSX listing coming soon).
+- Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
 
 *Optional:* Override the binary with `"nexsim.lsp.path"` or update it anytime via **Nexsim: Download / Update Language Server**.
 
@@ -17,7 +14,7 @@ VS Code, JetBrains, Zed, and Neovim **automatically download `nex-lsp`** on firs
 
 Works in IntelliJ IDEA, CLion, RustRover, PyCharm, WebStorm, Rider, and GoLand.
 
-1. Download `nexsim-vhdl-*-jetbrains.zip` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
+1. Download `nexsim-vhdl-*-jetbrains.zip` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest) *(JetBrains Marketplace listing pending review)*.
 2. Open **Settings → Plugins → ⚙️ → Install Plugin from Disk...**, select the `.zip`, and restart.
 3. Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
 
@@ -25,7 +22,7 @@ Works in IntelliJ IDEA, CLion, RustRover, PyCharm, WebStorm, Rider, and GoLand.
 
 ## Zed
 
-- Open **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) and install **Nexsim VHDL** (or dev-install `matricy/nexsim-zed`).
+- Open **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) and install **Nexsim VHDL** (or dev-install [`matricy/nexsim-zed`](https://github.com/matricy/nexsim-zed)).
 - Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
 
 *Tip:* If you have `vhdl_ls` installed, disable it in `settings.json` to avoid duplicate diagnostics:
@@ -35,7 +32,7 @@ Works in IntelliJ IDEA, CLion, RustRover, PyCharm, WebStorm, Rider, and GoLand.
 
 ## Neovim (0.10 / 0.11+)
 
-With `lazy.nvim` (auto-downloads `nex-lsp`; run `:NexsimInstall` to update):
+With `lazy.nvim` ([`matricy/nexsim.nvim`](https://github.com/matricy/nexsim.nvim), auto-downloads `nex-lsp`; run `:NexsimInstall` to update):
 
 ```lua
 {
