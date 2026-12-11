@@ -1,29 +1,51 @@
 # Editor Setup
 
-Install `nex-lsp` first (see [[Installing nex-lsp|Installing-nex-lsp]]).
+VS Code, JetBrains, Zed, and Neovim **automatically download `nex-lsp`** on first `.vhd`/`.vhdl` open — no manual `PATH` setup required. (If `nex-lsp` is already on your `PATH`, editors use it automatically.)
 
-## VS Code
+## VS Code (and Cursor / Windsurf / VSCodium)
 
 1. Download `nexsim-vhdl-*.vsix` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
 2. Install it:
    ```bash
    code --install-extension nexsim-vhdl-*.vsix
    ```
-3. If `nex-lsp` is not on your `PATH`, set `"nexsim.lsp.path"` in VS Code settings.
+3. Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
+
+*Optional:* Override the binary with `"nexsim.lsp.path"` or update it anytime via **Nexsim: Download / Update Language Server**.
 
 ## JetBrains IDEs (2026.2+)
 
 Works in IntelliJ IDEA, CLion, RustRover, PyCharm, WebStorm, Rider, and GoLand.
 
 1. Download `nexsim-vhdl-*-jetbrains.zip` from [Latest Release](https://github.com/matricy/nexsim-releases/releases/latest).
-2. Open **Settings -> Plugins -> ⚙️ -> Install Plugin from Disk...**, select the `.zip`, and restart.
-3. If `nex-lsp` is not on your `PATH`, set the binary path under **Settings -> Tools -> Nexsim VHDL**.
+2. Open **Settings → Plugins → ⚙️ → Install Plugin from Disk...**, select the `.zip`, and restart.
+3. Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
 
-## Neovim
+*Optional:* Override the binary under **Settings → Tools → Nexsim VHDL** or update via **Tools → Download / Update Nexsim VHDL Language Server**.
 
-### Neovim 0.11+ (built-in `vim.lsp.config`)
+## Zed
 
-Add to your `init.lua`:
+- Open **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) and install **Nexsim VHDL** (or dev-install `matricy/nexsim-zed`).
+- Open any `.vhd` or `.vhdl` file — `nex-lsp` downloads automatically.
+
+*Tip:* If you have `vhdl_ls` installed, disable it in `settings.json` to avoid duplicate diagnostics:
+```json
+{ "languages": { "VHDL": { "language_servers": ["nex-lsp", "!vhdl_ls"] } } }
+```
+
+## Neovim (0.10 / 0.11+)
+
+With `lazy.nvim` (auto-downloads `nex-lsp`; run `:NexsimInstall` to update):
+
+```lua
+{
+  "matricy/nexsim.nvim",
+  ft = { "vhdl" },
+  opts = {},
+}
+```
+
+Or without a plugin on Neovim 0.11+ (requires `nex-lsp` on `PATH`):
 
 ```lua
 vim.lsp.config("nex_lsp", {
@@ -34,30 +56,9 @@ vim.lsp.config("nex_lsp", {
 vim.lsp.enable("nex_lsp")
 ```
 
-> **Linux file watching:** Neovim disables recursive LSP file watching by default on Linux. Add `capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } }` to enable live reload on external `.vhd`/`nex.toml` edits.
+## Helix & Other stdio LSP Clients
 
-### Neovim 0.10
-
-```lua
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "vhdl",
-  callback = function(args)
-    vim.lsp.start({
-      name = "nex_lsp",
-      cmd = { "nex-lsp" },
-      root_dir = vim.fs.root(args.buf, { "nex.toml", ".git" }) or vim.fn.getcwd(),
-    })
-  end,
-})
-```
-
-## Other LSP Editors (Helix, Zed, Emacs)
-
-`nex-lsp` communicates over **stdio** with no CLI flags required:
-
-- **Command:** `nex-lsp`
-- **File extensions:** `.vhd`, `.vhdl`
-- **Root markers:** `nex.toml`, `.git`
+Install `nex-lsp` on `PATH` first (see [[Installing nex-lsp|Installing-nex-lsp]]). `nex-lsp` speaks standard LSP over **stdio** with no CLI flags (extensions `.vhd`/`.vhdl`, roots `nex.toml` / `.git`).
 
 **Helix (`~/.config/helix/languages.toml`):**
 
